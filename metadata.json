@@ -1,0 +1,6 @@
+{
+  "name": "Midnight Letter",
+  "description": "A sealed New Year letter for Sumina Shrestha from Gahan Raj Dangol, opening at midnight 2027 with fireworks and tulips.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

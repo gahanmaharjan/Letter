@@ -1,0 +1,430 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", cursive;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-midnight-950: #050c19;
+  --color-midnight-900: #061021;
+  --color-midnight-850: #09172e;
+  --color-midnight-800: #0c1f3d;
+  --color-cream-50: #fbf7ef;
+  --color-cream-100: #f4ece0;
+  --color-cream-200: #e7dbc6;
+  --color-cream-300: #d5c3a4;
+  --color-wax-600: #8f2232;
+  --color-wax-700: #731826;
+  --color-wax-800: #56101b;
+  --color-gold-300: #ecd496;
+  --color-gold-400: #d9b86c;
+  --color-gold-500: #be9647;
+  --color-ink-900: #241d17;
+  --color-ink-700: #493b30;
+  --color-ink-500: #6e5c4d;
+  --color-blush-300: #f1bcc6;
+  --color-blush-400: #e395a4;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #061021;
+    color: #f5efe4;
+    overflow-x: hidden;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #e2c275;
+    outline-offset: 2px;
+  }
+}
+
+/* Deep night sky backdrop with subtle atmospheric glow */
+.night-sky {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(25, 50, 96, 0.55) 0%, rgba(6, 16, 33, 0) 70%),
+    radial-gradient(ellipse 65% 45% at 50% 100%, rgba(18, 34, 68, 0.65) 0%, rgba(5, 12, 25, 0) 72%),
+    linear-gradient(180deg, #050c19 0%, #071429 52%, #050d1c 100%);
+}
+
+/* Gentle star twinkling */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--star-min, 0.2);
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: var(--star-max, 0.9);
+    transform: scale(1.12);
+  }
+}
+
+.star {
+  animation: twinkle var(--star-dur, 5s) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+}
+
+/* Tactile envelope wiggle when tapped before midnight */
+@keyframes envelope-wiggle {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  18% {
+    transform: translate3d(-6px, -2px, 0) rotate(-2.2deg);
+  }
+  36% {
+    transform: translate3d(6px, -1px, 0) rotate(2deg);
+  }
+  54% {
+    transform: translate3d(-4px, 0, 0) rotate(-1.4deg);
+  }
+  72% {
+    transform: translate3d(3px, 0, 0) rotate(1deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.animate-envelope-wiggle {
+  animation: envelope-wiggle 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Gentle floating idle drift on the sealed envelope */
+@keyframes envelope-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-envelope-float {
+  animation: envelope-float 6.5s ease-in-out infinite;
+}
+
+/* Wax seal stamp press */
+@keyframes seal-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-12deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.94) rotate(1deg);
+  }
+  82% {
+    transform: scale(1.04) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-seal-stamp {
+  animation: seal-stamp 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Wax seal crack halves during midnight reveal */
+@keyframes crack-left {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-48px, 34px, 0) rotate(-32deg) scale(0.86);
+    opacity: 0;
+  }
+}
+
+@keyframes crack-right {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(52px, 38px, 0) rotate(28deg) scale(0.86);
+    opacity: 0;
+  }
+}
+
+.animate-crack-left {
+  animation: crack-left 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-crack-right {
+  animation: crack-right 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Envelope flap opening in 3D */
+.envelope-scene {
+  perspective: 1400px;
+}
+
+.envelope-flap-inner {
+  transform-origin: top center;
+  transition: transform 920ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.envelope-flap-open {
+  transform: rotateX(-174deg);
+}
+
+/* Letter rising out of the envelope */
+@keyframes letter-emerge {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, -110px, 0) scale(1.02);
+    opacity: 1;
+  }
+}
+
+.animate-letter-emerge {
+  animation: letter-emerge 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Cream linen paper surface texture */
+.paper-cream {
+  background-color: #f6efe2;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 252, 245, 0.85) 0%, rgba(246, 239, 226, 0) 60%),
+    radial-gradient(ellipse at 85% 90%, rgba(217, 198, 168, 0.32) 0%, rgba(246, 239, 226, 0) 58%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(122, 97, 69, 0.022) 0px,
+      rgba(122, 97, 69, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(122, 97, 69, 0.015) 0px,
+      rgba(122, 97, 69, 0.015) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+.letter-sheet {
+  background-color: #fbf6ec;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 254, 250, 0.9) 0%, rgba(251, 246, 236, 0) 65%),
+    radial-gradient(ellipse at 50% 100%, rgba(224, 206, 177, 0.28) 0%, rgba(251, 246, 236, 0) 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(128, 102, 74, 0.025) 0px,
+      rgba(128, 102, 74, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Soft feather mask so the dark-navy tulip bouquets dissolve seamlessly into the midnight sky */
+.bouquet-blend-mask {
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 54%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 54%, transparent 100%);
+}
+
+.bouquet-blend-mask-wide {
+  -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 52%, transparent 99%);
+  mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 52%, transparent 99%);
+}
+
+/* Wax seal organic edge clip */
+.wax-seal-shape {
+  border-radius: 48% 52% 47% 53% / 51% 46% 54% 49%;
+}
+
+/* Tulip bouquet blooming forth animation */
+@keyframes bouquet-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 68px, 0) scale(0.84);
+    filter: blur(4px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1.02);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-bouquet-rise {
+  animation: bouquet-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bouquet-pop-forward {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 96px, 0) scale(0.72) rotate(-3deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.04) rotate(0.8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.animate-bouquet-pop-forward {
+  animation: bouquet-pop-forward 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gentle breathing sway on the bouquet */
+@keyframes bouquet-sway {
+  0%,
+  100% {
+    transform: rotate(-0.6deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(0.6deg) translate3d(0, -5px, 0);
+  }
+}
+
+.animate-bouquet-sway {
+  animation: bouquet-sway 5.8s ease-in-out infinite;
+}
+
+/* Falling tulip petals */
+@keyframes petal-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) rotate(0deg) scale(0.7);
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.85);
+  }
+  80% {
+    opacity: var(--petal-opacity, 0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-dx, 60px), var(--petal-dy, 520px), 0)
+      rotate(var(--petal-rot, 240deg)) scale(1.05);
+  }
+}
+
+.animate-petal-drift {
+  animation: petal-drift var(--petal-dur, 5.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Line-by-line letter fade reveal */
+@keyframes line-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-line-reveal {
+  opacity: 0;
+  animation: line-reveal 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Large midnight countdown digit pulse */
+@keyframes digit-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+.animate-digit-bloom {
+  animation: digit-bloom 960ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Year 2027 glow entrance */
+@keyframes year-glow {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-year-glow {
+  animation: year-glow 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .animate-envelope-float,
+  .animate-bouquet-sway {
+    animation: none !important;
+  }
+
+  .animate-envelope-wiggle,
+  .animate-seal-stamp,
+  .animate-bouquet-rise,
+  .animate-bouquet-pop-forward,
+  .animate-line-reveal,
+  .animate-year-glow,
+  .animate-letter-emerge {
+    animation-duration: 180ms !important;
+    animation-name: reduced-fade !important;
+  }
+
+  .animate-crack-left,
+  .animate-crack-right,
+  .animate-petal-drift {
+    animation-duration: 120ms !important;
+    opacity: 0 !important;
+  }
+
+  .envelope-flap-inner {
+    transition-duration: 180ms !important;
+  }
+}
+
+@keyframes reduced-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
